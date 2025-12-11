@@ -1,0 +1,32 @@
+<h2>Checkout</h2>
+
+<form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+  <label>Customer Name:</label>
+  <input formControlName="customerName" />
+  <br>
+
+  <label>Email:</label>
+  <input formControlName="email" type="email" />
+  <br>
+
+  <label>Address:</label>
+  <textarea formControlName="address"></textarea>
+  <br>
+
+  <label>Payment Method:</label>
+  <select formControlName="paymentMethod">
+    <option value="Card">Card</option>
+    <option value="UPI">UPI</option>
+    <option value="Cash">Cash</option>
+  </select>
+  <br><br>
+
+  <h3>Order Summary</h3>
+  <p>Total Items: {{ totalItems }}</p>
+  <p>Total Price: ${{ totalPrice }}</p>
+
+  <button type="submit">Place Order</button>
+</form>
+
+<p style="color:green">{{ message }}</p>
